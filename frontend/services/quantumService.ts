@@ -2,8 +2,11 @@ import { QuantumTelemetry, QuantumQubit, IBMQPUCalibration } from '../types';
 
 export class QuantumEngine {
   private static instance: QuantumEngine;
-  // User provided IBM Quantum API Key
-  private apiToken: string = 'xxYP70evZjIrhaI6h_NcxF5aCJk4Cd7SyfPyNBoKCKHU';
+  // IBM Quantum API key. Never hard-code it: it is read at runtime from
+  // VITE_IBM_QUANTUM_TOKEN (frontend/.env.local, git-ignored) for local development,
+  // or entered in the Quantum Engine panel. Vite bundles VITE_* values into the client,
+  // so do not set it in a build you deploy publicly.
+  private apiToken: string = (import.meta as any).env?.VITE_IBM_QUANTUM_TOKEN ?? '';
   private selectedBackend: string = 'ibm_kyoto (127-Qubit Eagle r3)';
   private isConnectedToIBM: boolean = true;
   private lastPingMs: number = 42;
